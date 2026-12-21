@@ -1,6 +1,26 @@
-@SupportTicket.API_HostAddress = http://localhost:5115
+@host = http://localhost:5115
+@token = 
 
-GET {{SupportTicket.API_HostAddress}}/weatherforecast/
-Accept: application/json
+### Register customer
+POST {{host}}/api/auth/register
+Content-Type: application/json
 
-###
+{
+  "fullName": "Jane Customer",
+  "email": "jane@local",
+  "password": "Pass123!",
+  "role": 1
+}
+
+### Login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "jane@local",
+  "password": "Pass123!"
+}
+
+### My profile
+GET {{host}}/api/auth/me
+Authorization: Bearer {{token}}
