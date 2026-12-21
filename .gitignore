@@ -61,6 +61,9 @@ ScaffoldingReadMe.txt
 # dotenv environment variables file
 .env
 
+# Ticket uploads
+uploads/
+
 # Others
 ~$*
 *~
