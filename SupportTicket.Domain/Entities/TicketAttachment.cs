@@ -6,7 +6,7 @@ public class TicketAttachment : BaseEntity
 {
     public string FileName { get; set; } = string.Empty;
     public string ContentType { get; set; } = string.Empty;
-    public string StoragePath { get; set; } = string.Empty;
+    public byte[] Content { get; set; } = [];
 
     public Guid TicketId { get; set; }
     public Ticket Ticket { get; set; } = null!;
