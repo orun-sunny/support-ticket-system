@@ -1,20 +1,15 @@
-using SupportTicket.Domain.Common;
 using SupportTicket.Domain.Enums;
 
 namespace SupportTicket.Domain.Entities;
 
 public class User : BaseEntity
 {
-    public string FullName { get; set; } = string.Empty;
-    public string Email { get; set; } = string.Empty;
-    public string PasswordHash { get; set; } = string.Empty;
-    public string? Phone { get; set; }
+    public string FullName { get; set; } = null!;
+    public string Email { get; set; } = null!;
+    public string PasswordHash { get; set; } = null!;
+    public string? PhoneNumber { get; set; }
     public UserRole Role { get; set; } = UserRole.Customer;
+    public bool IsActive { get; set; } = true;
 
-    public ICollection<Ticket> CreatedTickets { get; set; } = [];
-    public ICollection<Ticket> AssignedTickets { get; set; } = [];
-    public ICollection<TicketReply> Replies { get; set; } = [];
-    public ICollection<Notification> Notifications { get; set; } = [];
-    public ICollection<TicketRating> Ratings { get; set; } = [];
-    public ICollection<TicketAttachment> Attachments { get; set; } = [];
+    public User() : base(Guid.NewGuid()) { }
 }
